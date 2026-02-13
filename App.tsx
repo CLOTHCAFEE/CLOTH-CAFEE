@@ -15,6 +15,7 @@ import CheckoutPage from './components/CheckoutPage';
 import CartDrawer from './components/CartDrawer';
 import EliteMembership from './components/EliteMembership';
 import MembershipCheckout from './components/MembershipCheckout';
+import Logo from './components/Logo';
 import { Product, Order, Category, CartItem, MembershipRequest, Member } from './types';
 import { PRODUCTS as INITIAL_PRODUCTS, CATEGORIES as INITIAL_CATEGORIES } from './data';
 import { Lock, ShieldCheck, ArrowRight, TrendingUp, Snowflake, Sun, Shield } from 'lucide-react';
@@ -37,7 +38,6 @@ const App: React.FC = () => {
   const [adminError, setAdminError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [siteConfig, setSiteConfig] = useState({
-    logoUrl: 'https://i.ibb.co/SXCw9C2f/image.png',
     heroTitle: "Brewing Style Daily",
     heroTagline: "From the softest cotton to the boldest graphics. Every piece is hand-selected and freshly pressed for the culture.",
     heroImageUrl: 'https://images.unsplash.com/photo-1550991152-12a20139121b?q=80&w=2070&auto=format&fit=crop',
@@ -281,15 +281,15 @@ const App: React.FC = () => {
   if (view === 'admin-login') {
     return (
       <div className="min-h-screen bg-brand flex items-center justify-center p-6 animate-fade-in">
-        <div className="max-w-md w-full bg-zinc-900 border border-white/10 p-10 rounded-sm space-y-8 shadow-2xl relative overflow-hidden">
+        <div className="max-w-md w-full bg-zinc-900 border border-white/10 p-10 rounded-sm space-y-8 shadow-2xl relative overflow-hidden text-center">
            <div className="absolute top-0 left-0 w-full h-1 bg-accent" />
-           <div className="text-center space-y-2">
-              <ShieldCheck size={48} className="text-accent mx-auto mb-4" />
+           <Logo className="h-28 mx-auto mb-6" />
+           <div className="space-y-2">
               <h2 className="font-heading text-3xl font-bold uppercase italic tracking-tighter">Secure <span className="text-accent">Portal</span></h2>
               <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Administrator Credentials Required</p>
            </div>
            
-           <form onSubmit={handleAdminLoginSubmit} className="space-y-6">
+           <form onSubmit={handleAdminLoginSubmit} className="space-y-6 text-left">
               <div className="space-y-2">
                  <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Infrastructure Key</label>
                  <div className="relative">
@@ -324,7 +324,6 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen font-sans selection:bg-accent selection:text-black bg-black text-white">
       <Navbar 
-        logoUrl={siteConfig.logoUrl}
         onLogoClick={handleBackToHome} 
         onAdminClick={handleAdminAccess} 
         onShopClick={handleShopNow}
@@ -351,7 +350,6 @@ const App: React.FC = () => {
         {view === 'home' && !searchQuery && (
           <>
             <Hero 
-              logoUrl={siteConfig.logoUrl}
               title={siteConfig.heroTitle} 
               tagline={siteConfig.heroTagline} 
               backgroundImage={siteConfig.heroImageUrl}
@@ -517,7 +515,6 @@ const App: React.FC = () => {
       </main>
 
       <Footer 
-        logoUrl={siteConfig.logoUrl}
         onAdminClick={handleAdminAccess} 
         onBestSellingClick={handleBestSelling} 
         socialLinks={siteConfig.socialLinks} 

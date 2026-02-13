@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Instagram, Twitter, MessageCircle, Facebook, Shield } from 'lucide-react';
+import Logo from './Logo';
 
 interface FooterProps {
   logoUrl?: string;
@@ -14,19 +15,15 @@ interface FooterProps {
   };
 }
 
-const Footer: React.FC<FooterProps> = ({ logoUrl, onAdminClick, onBestSellingClick, socialLinks }) => {
+const Footer: React.FC<FooterProps> = ({ onAdminClick, onBestSellingClick, socialLinks }) => {
   return (
     <footer className="bg-black pt-24 pb-12 border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           {/* Brand Info */}
           <div className="space-y-8">
-            <div className="flex flex-col">
-              {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="h-16 w-fit mb-4 object-contain" />
-              ) : (
-                <span className="font-heading text-4xl font-bold tracking-tighter leading-none">CLOTH CAFE</span>
-              )}
+            <div className="flex flex-col items-start">
+              <Logo className="h-16 w-fit mb-4" />
               <div className="mt-4">
                 <button 
                   onClick={onAdminClick}

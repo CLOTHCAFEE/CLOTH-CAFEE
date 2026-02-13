@@ -4,6 +4,7 @@ import { CartItem, Order, PaymentMethod, Member } from '../types';
 import { ArrowLeft, CheckCircle, Truck, User, MapPin, Phone, Mail, CreditCard, Banknote, ShieldCheck, Sparkles, Minus, Plus, ShoppingBag, Crown, Ticket, MessageSquare, Info, ArrowRight, Building2 } from 'lucide-react';
 
 interface CheckoutPageProps {
+  logoUrl?: string;
   items: CartItem[];
   userPoints: number;
   activeMembers: Member[];
@@ -13,7 +14,7 @@ interface CheckoutPageProps {
 
 const FORMSPREE_URL = "https://formspree.io/f/xqedpdge";
 
-const CheckoutPage: React.FC<CheckoutPageProps> = ({ items, userPoints, activeMembers, onOrderCreated, onCancel }) => {
+const CheckoutPage: React.FC<CheckoutPageProps> = ({ logoUrl, items, userPoints, activeMembers, onOrderCreated, onCancel }) => {
   const [step, setStep] = useState<'shipping' | 'payment' | 'processing' | 'success'>('shipping');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -134,16 +135,16 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ items, userPoints, activeMe
   if (step === 'success') {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 animate-fade-in py-24">
-        <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(212,163,115,0.4)]">
-          <CheckCircle size={48} className="text-black" />
+        <div className="w-32 h-32 mb-8 bg-zinc-900 border border-accent/20 flex items-center justify-center rounded-sm shadow-2xl overflow-hidden">
+          {logoUrl ? <img src={logoUrl} className="w-full h-full object-contain" alt="Success" /> : <CheckCircle size={48} className="text-accent" />}
         </div>
-        <h2 className="font-heading text-6xl font-bold uppercase mb-4 tracking-tighter italic">Style Secured.</h2>
-        <p className="text-zinc-400 max-w-md tracking-wide uppercase text-sm mb-4 leading-relaxed">
-          Order processed successfully. Your gear is being prepared for the world.
+        <h2 className="font-heading text-6xl font-bold uppercase mb-4 tracking-tighter italic text-accent">Style Secured.</h2>
+        <p className="text-zinc-400 max-w-md tracking-wide uppercase text-sm mb-4 leading-relaxed font-bold">
+          Your drop has been recorded. Our baristas are preparing your freshly pressed gear.
         </p>
         <button 
           onClick={onCancel}
-          className="bg-white text-black font-heading font-bold px-12 py-5 uppercase tracking-widest hover:bg-accent transition-all shadow-2xl"
+          className="bg-white text-black font-heading font-bold px-12 py-5 uppercase tracking-widest hover:bg-accent transition-all shadow-2xl mt-8"
         >
           Return to Hub
         </button>

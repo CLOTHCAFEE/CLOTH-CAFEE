@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import Logo from './Logo';
 
 interface HeroProps {
   logoUrl?: string;
@@ -10,7 +11,7 @@ interface HeroProps {
   onShopNow: () => void;
 }
 
-const Hero: React.FC<HeroProps> = ({ logoUrl, title, tagline, backgroundImage, onShopNow }) => {
+const Hero: React.FC<HeroProps> = ({ title, tagline, backgroundImage, onShopNow }) => {
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -26,14 +27,11 @@ const Hero: React.FC<HeroProps> = ({ logoUrl, title, tagline, backgroundImage, o
       {/* Content */}
       <div className="container mx-auto px-6 relative z-10 text-center space-y-8 max-w-5xl">
         <div className="space-y-4 flex flex-col items-center">
-          {logoUrl && (
-            <img 
-              src={logoUrl} 
-              className="h-24 md:h-32 mb-4 animate-fade-in opacity-0" 
-              style={{ animationDelay: '0.1s' }} 
-              alt="Logo" 
-            />
-          )}
+          <Logo 
+            className="h-32 md:h-48 mb-6 animate-fade-in opacity-0" 
+            style={{ animationDelay: '0.1s' }} 
+            showText={false}
+          />
           <span className="text-accent font-heading font-bold tracking-[0.4em] uppercase text-sm md:text-base animate-fade-in opacity-0" style={{ animationDelay: '0.2s' }}>
             Freshly Pressed Collection // 2025
           </span>
